@@ -1231,7 +1231,15 @@ setInterval(tick, 1000);
   const total   = slides.length;
   let index     = 0;
   let autoplay;
-  const DELAY   = 5500; // ms entre fotos
+  const DELAY   = 6500; // ms entre fotos
+
+  // Si solo hay 1 imagen, ocultar flechas y puntos (modo estático)
+  if (total <= 1) {
+    btnPrev.style.display = 'none';
+    btnNext.style.display = 'none';
+    dotsBox.style.display = 'none';
+    return;
+  }
 
   // Crear puntos
   slides.forEach((_, i) => {
