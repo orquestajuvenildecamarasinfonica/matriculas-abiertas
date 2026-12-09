@@ -451,6 +451,18 @@
     box-shadow:0 10px 26px rgba(240,180,0,.4);
   }
   .form-submit:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(240,180,0,.55);}
+  /* Spinner de carga del botón */
+  .form-submit:disabled{
+    cursor: not-allowed;opacity: .75;transform: none !important;
+    box-shadow: 0 10px 26px rgba(240,180,0,.2) !important;
+    pointer-events: none;
+  }
+  .spinner{
+    display: inline-block;width: 16px;height: 16px;border: 2.5px solid rgba(42,29,0,.25);
+    border-top-color: #2a1d00;border-radius: 50%;animation: spin .7s linear infinite;
+    vertical-align: -3px;margin-right: 8px;
+  }
+  @keyframes spin{ to { transform: rotate(360deg); } }
   .form-legal{grid-column:1/-1;font-size:.71rem;color:var(--grey);text-align:center;line-height:1.45;}
   .msg{
     grid-column:1/-1;display:none;padding:1rem;border-radius:12px;font-size:.87rem;
@@ -1331,9 +1343,22 @@ document.querySelectorAll('[data-plan]').forEach(btn => {
 /* ====== ENVÍO DEL FORMULARIO ====== */
 const form = document.getElementById('formInscripcion');
 const msgBox = document.getElementById('msgBox');
+const submitBtn = form.querySelector('.form-submit');
+const submitTextoOriginal = submitBtn.innerHTML;
+let enviando = false; // 🔒 evita doble envío
+
+// Función para restaurar el botón
+function restaurarBoton() {
+  submitBtn.disabled = false;
+  submitBtn.innerHTML = submitTextoOriginal;
+  enviando = false;
+}
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
+
+  // 🔒 Si ya está enviando, no hacer nada
+  if (enviando) return;
 
   const datos = {
     plan: form.querySelector('input[name="plan"]:checked')?.value || 'No indicado',
@@ -1347,6 +1372,7 @@ form.addEventListener('submit', async e => {
     comentario: form.comentario.value.trim()
   };
 
+  // Validación mínima
   if (!datos.nombre || !datos.edad || !datos.apoderado || !datos.telefono || !datos.instrumento || !datos.horario) {
     msgBox.className = 'msg ok';
     msgBox.style.background = '#fff3cd';
@@ -1356,6 +1382,14 @@ form.addEventListener('submit', async e => {
     msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     return;
   }
+
+  // 🌀 ACTIVAR ESTADO DE CARGA
+  enviando = true;
+  submitBtn.disabled = true;
+  submitBtn.innerHTML = '<span class="spinner"></span>Enviando inscripción…';
+
+  // Bloquea también el formulario visualmente (opcional, evita cambios)
+  form.style.opacity = '0.9';
 
   const texto = encodeURIComponent(
     `¡Hola! Quiero reservar una vacante de verano en la ${CONFIG.nombreOrquesta}.\n\n` +
@@ -1370,15 +1404,13 @@ form.addEventListener('submit', async e => {
   );
   const waLink = `https://wa.me/${CONFIG.whatsapp}?text=${texto}`;
 
-  // --- INICIO DEL ENVÍO A GOOGLE SHEETS ---
-  // Preparamos los datos para enviarlos como FormData (igual que un formulario HTML)
+  // --- ENVÍO A GOOGLE SHEETS ---
   const formData = new FormData();
   for (const key in datos) {
     formData.append(key, datos[key]);
   }
 
   try {
-    // Enviamos los datos a Google Apps Script
     const response = await fetch(CONFIG.googleScriptUrl, {
       method: 'POST',
       body: formData
@@ -1388,7 +1420,7 @@ form.addEventListener('submit', async e => {
     console.log(result);
 
     if (result.status === 'success') {
-      // ÉXITO: Se guardó en Sheets. Mostramos mensaje y botón de WhatsApp.
+      // ✅ ÉXITO
       msgBox.className = 'msg ok';
       msgBox.style.background = '#e8f8ee';
       msgBox.style.color = '#0b7a3c';
@@ -1399,20 +1431,32 @@ form.addEventListener('submit', async e => {
           💬 Confirmar por WhatsApp
         </a>`;
       msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      // 🧹 Limpiar formulario tras éxito
+      form.reset();
+      // Vuelve a marcar el Pack Bimestral como predeterminado
+      const planBimestral = document.getElementById('p2');
+      if (planBimestral) planBimestral.checked = true;
+
     } else {
-      // Si el script devuelve un error, lo mostramos en consola pero no bloqueamos al usuario
+      // ⚠️ El script devolvió error
       console.error('Error al guardar en Google Sheets:', result.message);
+      msgBox.className = 'msg ok';
+      msgBox.style.background = '#fff3cd';
+      msgBox.style.color = '#7a5b00';
+      msgBox.style.borderColor = '#ffe08a';
+      msgBox.innerHTML = `⚠️ No pudimos guardar tu registro automático, pero <b>aún puedes asegurar tu vacante</b> escribiéndonos directamente:<br><br>
+        <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-violet" style="display:inline-flex;color:#fff;padding:.7rem 1.4rem;border-radius:999px;">
+          💬 Confirmar por WhatsApp
+        </a>`;
+      msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
   } catch (error) {
-    // Si hay un fallo de red, lo registramos pero el flujo de WhatsApp continúa
+    // ❌ Error de red
     console.error('Error de red al enviar a Google Sheets:', error);
-    // 4. ERROR DE RED O FALLO EN EL SCRIPT
-    console.error('Error al enviar a Google Sheets:', error);
-
-    // Mostramos un mensaje de advertencia al usuario, pero NO le bloqueamos el WhatsApp
     msgBox.className = 'msg ok';
-    msgBox.style.background = '#fff3cd'; // Amarillo de advertencia
+    msgBox.style.background = '#fff3cd';
     msgBox.style.color = '#7a5b00';
     msgBox.style.borderColor = '#ffe08a';
     msgBox.innerHTML = `⚠️ Hubo un problema al guardar tu registro automático, pero <b>aún puedes asegurar tu vacante</b> escribiéndonos directamente:<br><br>
@@ -1420,6 +1464,10 @@ form.addEventListener('submit', async e => {
         💬 Confirmar por WhatsApp
       </a>`;
     msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } finally {
+    // 🔓 SIEMPRE restaurar el botón, haya éxito o error
+    form.style.opacity = '1';
+    restaurarBoton();
   }
   // --- FIN DEL ENVÍO A GOOGLE SHEETS ---
 });
