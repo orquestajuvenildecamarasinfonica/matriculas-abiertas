@@ -1182,9 +1182,11 @@
 <script>
 /* ====== CONFIGURACIÓN RÁPIDA (edita solo esto) ====== */
 const CONFIG = {
-  whatsapp: "51999999999",   // ← tu número con código de país, sin + ni espacios
+  whatsapp: "51919679175",   // ← tu número con código de país, sin + ni espacios
   nombreOrquesta: "Orquesta Juvenil de Cámara Sinfónica de Moquegua",
-  // Cierre de inscripciones: 28 de febrero del año en curso (si ya pasó, usa el siguiente)
+  // ¡Reemplaza esta URL con la que copiaste en el Paso 3!
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbwquAeLWHcF4CHYULgerCDA8xWKXhHr-53vYgywW3hd0p0tPQJhST_M4b7C2HDYzvlAwA/exec",
+  // Cierre de inscripciones: 24 de febrero del año en curso (si ya pasó, usa el siguiente)
   fechaCierre: (() => {
     const hoy = new Date();
     let y = hoy.getFullYear();
@@ -1330,7 +1332,7 @@ document.querySelectorAll('[data-plan]').forEach(btn => {
 const form = document.getElementById('formInscripcion');
 const msgBox = document.getElementById('msgBox');
 
-form.addEventListener('submit', e => {
+form.addEventListener('submit', async e => {
   e.preventDefault();
 
   const datos = {
@@ -1368,16 +1370,58 @@ form.addEventListener('submit', e => {
   );
   const waLink = `https://wa.me/${CONFIG.whatsapp}?text=${texto}`;
 
-  msgBox.className = 'msg ok';
-  msgBox.style.background = '#e8f8ee';
-  msgBox.style.color = '#0b7a3c';
-  msgBox.style.borderColor = '#b8e8cc';
-  msgBox.innerHTML = `✅ ¡Listo, ${datos.nombre.split(' ')[0]}! Registramos tu interés en el <b>${datos.plan}</b>.<br>
-    Para asegurar la vacante ahora mismo, envía tu solicitud por WhatsApp:<br><br>
-    <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-violet" style="display:inline-flex;color:#fff;padding:.7rem 1.4rem;border-radius:999px;">
-      💬 Confirmar por WhatsApp
-    </a>`;
-  msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // --- INICIO DEL ENVÍO A GOOGLE SHEETS ---
+  // Preparamos los datos para enviarlos como FormData (igual que un formulario HTML)
+  const formData = new FormData();
+  for (const key in datos) {
+    formData.append(key, datos[key]);
+  }
+
+  try {
+    // Enviamos los datos a Google Apps Script
+    const response = await fetch(CONFIG.googleScriptUrl, {
+      method: 'POST',
+      body: formData
+    });
+
+    const result = await response.json();
+    console.log(result);
+
+    if (result.status === 'success') {
+      // ÉXITO: Se guardó en Sheets. Mostramos mensaje y botón de WhatsApp.
+      msgBox.className = 'msg ok';
+      msgBox.style.background = '#e8f8ee';
+      msgBox.style.color = '#0b7a3c';
+      msgBox.style.borderColor = '#b8e8cc';
+      msgBox.innerHTML = `✅ ¡Listo, ${datos.nombre.split(' ')[0]}! Registramos tu interés en el <b>${datos.plan}</b>.<br>
+        Para asegurar la vacante ahora mismo, envía tu solicitud por WhatsApp:<br><br>
+        <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-violet" style="display:inline-flex;color:#fff;padding:.7rem 1.4rem;border-radius:999px;">
+          💬 Confirmar por WhatsApp
+        </a>`;
+      msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      // Si el script devuelve un error, lo mostramos en consola pero no bloqueamos al usuario
+      console.error('Error al guardar en Google Sheets:', result.message);
+    }
+
+  } catch (error) {
+    // Si hay un fallo de red, lo registramos pero el flujo de WhatsApp continúa
+    console.error('Error de red al enviar a Google Sheets:', error);
+    // 4. ERROR DE RED O FALLO EN EL SCRIPT
+    console.error('Error al enviar a Google Sheets:', error);
+
+    // Mostramos un mensaje de advertencia al usuario, pero NO le bloqueamos el WhatsApp
+    msgBox.className = 'msg ok';
+    msgBox.style.background = '#fff3cd'; // Amarillo de advertencia
+    msgBox.style.color = '#7a5b00';
+    msgBox.style.borderColor = '#ffe08a';
+    msgBox.innerHTML = `⚠️ Hubo un problema al guardar tu registro automático, pero <b>aún puedes asegurar tu vacante</b> escribiéndonos directamente:<br><br>
+      <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-violet" style="display:inline-flex;color:#fff;padding:.7rem 1.4rem;border-radius:999px;">
+        💬 Confirmar por WhatsApp
+      </a>`;
+    msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  // --- FIN DEL ENVÍO A GOOGLE SHEETS ---
 });
 
 /* ====== WHATSAPP FLOTANTE ====== */
