@@ -4,142 +4,61 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Orquesta Juvenil de Cámara Sinfónica de Moquegua | Clases de Violín, Viola, Cello, Contrabajo y Piano · Verano Enero–Febrero</title>
-<meta name="description" content="Orquesta Juvenil de Cámara Sinfónica de Moquegua. Clases de violín, viola, violonchelo, contrabajo y piano en vacaciones de verano (enero y febrero). Martes y jueves, 3 horarios. Cupos limitados.">
+<meta name="description" content="Orquesta Juvenil de Cámara Sinfónica de Moquegua. Clases de violín, viola, violonchelo, contrabajo y piano en vacaciones de verano. Método Suzuki. Niños, adolescentes y jóvenes de 6 a 22 años. Martes y jueves, 3 horarios.">
 <style>
   :root{
-    --ink:#0d0b26;
-    --primary:#1a1a4e;
-    --violet:#6c3fc5;
-    --violet-soft:#8b63e0;
-    --gold:#ffcc00;
-    --gold-deep:#f0b400;
-    --green:#12a150;
-    --light:#f5f4ff;
-    --grey:#6b6b85;
-    --line:#e6e4f5;
-    --grad:linear-gradient(135deg,#1a1a4e 0%,#6c3fc5 100%);
-    --shadow:0 14px 40px rgba(26,26,78,.12);
-    --radius:20px;
+    --ink:#0d0b26; --primary:#1a1a4e; --violet:#6c3fc5; --violet-soft:#8b63e0;
+    --gold:#ffcc00; --gold-deep:#f0b400; --green:#12a150; --light:#f5f4ff;
+    --grey:#6b6b85; --line:#e6e4f5; --grad:linear-gradient(135deg,#1a1a4e 0%,#6c3fc5 100%);
+    --shadow:0 14px 40px rgba(26,26,78,.12); --radius:20px;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   html{scroll-behavior:smooth;scroll-padding-top:90px;}
-  body{
-    font-family:'Segoe UI',system-ui,-apple-system,Tahoma,sans-serif;
-    background:var(--light);color:#1c1c2e;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{font-family:'Segoe UI',system-ui,-apple-system,Tahoma,sans-serif;background:var(--light);color:#1c1c2e;line-height:1.6;-webkit-font-smoothing:antialiased;}
   img{max-width:100%;display:block;}
   a{text-decoration:none;color:inherit;}
   ul{list-style:none;}
   .wrap{max-width:1200px;margin:0 auto;padding:0 5%;}
 
-  /* ============ TOP BAR URGENCIA ============ */
-  .topbar{
-    background:var(--ink);color:#fff;font-size:.85rem;
-    padding:.6rem 5%;text-align:center;font-weight:600;letter-spacing:.2px;
-  }
+  /* TOPBAR */
+  .topbar{background:var(--ink);color:#fff;font-size:.85rem;padding:.6rem 5%;text-align:center;font-weight:600;letter-spacing:.2px;}
   .topbar b{color:var(--gold);}
-  .topbar .dot{
-    display:inline-block;width:8px;height:8px;border-radius:50%;
-    background:#25d366;margin-right:6px;animation:pulse 1.4s infinite;
-  }
+  .topbar .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#25d366;margin-right:6px;animation:pulse 1.4s infinite;}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
 
-  /* ============ NAV ============ */
-  nav{
-    position:sticky;top:0;z-index:200;
-    background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:1200px;margin:0 auto;padding:.9rem 5%;
-    display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  }
+  /* NAV */
+  nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:.9rem 5%;display:flex;align-items:center;justify-content:space-between;gap:1rem;}
   .logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.05rem;color:var(--primary);line-height:1.1;}
-  .logo .mark{
-    width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--grad);
-    display:grid;place-items:center;font-size:1.15rem;color:#fff;
-    box-shadow:0 6px 16px rgba(108,63,197,.35);
-  }
+  .logo .mark{width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--grad);display:grid;place-items:center;font-size:1.15rem;color:#fff;box-shadow:0 6px 16px rgba(108,63,197,.35);}
   .logo small{display:block;font-size:.6rem;font-weight:700;color:var(--grey);letter-spacing:1.1px;text-transform:uppercase;margin-top:2px;}
   .nav-links{display:flex;align-items:center;gap:1.5rem;}
   .nav-links a{font-size:.92rem;font-weight:600;color:#3a3a55;transition:.25s;}
   .nav-links a:hover{color:var(--violet);}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-    font-weight:800;border:none;cursor:pointer;border-radius:999px;
-    transition:.28s;text-align:center;font-family:inherit;
-  }
-  .btn-gold{
-    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);
-    color:#2a1d00;padding:.85rem 1.6rem;font-size:.95rem;
-    box-shadow:0 8px 22px rgba(240,180,0,.45);
-  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-weight:800;border:none;cursor:pointer;border-radius:999px;transition:.28s;text-align:center;font-family:inherit;}
+  .btn-gold{background:linear-gradient(180deg,var(--gold) 0%,var(--gold-deep) 100%);color:#2a1d00;padding:.85rem 1.6rem;font-size:.95rem;box-shadow:0 8px 22px rgba(240,180,0,.45);}
   .btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(240,180,0,.6);}
-  .btn-violet{
-    background:var(--grad);color:#fff;padding:.85rem 1.6rem;font-size:.95rem;
-    box-shadow:0 8px 22px rgba(108,63,197,.35);
-  }
+  .btn-violet{background:var(--grad);color:#fff;padding:.85rem 1.6rem;font-size:.95rem;box-shadow:0 8px 22px rgba(108,63,197,.35);}
   .btn-violet:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(108,63,197,.5);}
-  .btn-outline{
-    background:#fff;color:var(--primary);padding:.85rem 1.6rem;font-size:.95rem;
-    border:2px solid var(--line);
-  }
+  .btn-outline{background:#fff;color:var(--primary);padding:.85rem 1.6rem;font-size:.95rem;border:2px solid var(--line);}
   .btn-outline:hover{border-color:var(--violet);color:var(--violet);}
   .btn-block{width:100%;}
   .menu-btn{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--primary);}
 
-  /* ============ HERO ============ */
-  .hero{
-    background:
-      radial-gradient(900px 500px at 90% -10%,rgba(108,63,197,.28),transparent 60%),
-      radial-gradient(700px 400px at 0% 110%,rgba(255,204,0,.12),transparent 60%),
-      var(--primary);
-    color:#fff;padding:4.5rem 0 5rem;position:relative;overflow:hidden;
-  }
-  .hero::after{
-    content:"♪ ♫ ♩ ♬ ♪ ♫";
-    position:absolute;inset:0;font-size:clamp(4rem,12vw,10rem);
-    color:#fff;opacity:.035;letter-spacing:2rem;line-height:1.1;
-    pointer-events:none;user-select:none;
-  }
-  .hero-grid{
-    display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;
-    position:relative;z-index:2;
-  }
-  .pill{
-    display:inline-flex;align-items:center;gap:.5rem;
-    background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.45);
-    color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.8px;
-    text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;margin-bottom:1.4rem;
-    text-align:left;
-  }
-  .hero h1{
-    font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.1;letter-spacing:-.5px;
-    font-weight:900;margin-bottom:1.1rem;
-  }
-  .hero h1 em{
-    font-style:normal;
-    background:linear-gradient(180deg,#ffe57a,#ffcc00);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
+  /* HERO */
+  .hero{background:radial-gradient(900px 500px at 90% -10%,rgba(108,63,197,.28),transparent 60%),radial-gradient(700px 400px at 0% 110%,rgba(255,204,0,.12),transparent 60%),var(--primary);color:#fff;padding:4.5rem 0 5rem;position:relative;overflow:hidden;}
+  .hero::after{content:"♪ ♫ ♩ ♬ ♪ ♫";position:absolute;inset:0;font-size:clamp(4rem,12vw,10rem);color:#fff;opacity:.035;letter-spacing:2rem;line-height:1.1;pointer-events:none;user-select:none;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center;position:relative;z-index:2;}
+  .pill{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,204,0,.15);border:1px solid rgba(255,204,0,.45);color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:.45rem 1rem;border-radius:999px;margin-bottom:1.4rem;}
+  .hero h1{font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.1;letter-spacing:-.5px;font-weight:900;margin-bottom:1.1rem;}
+  .hero h1 em{font-style:normal;background:linear-gradient(180deg,#ffe57a,#ffcc00);-webkit-background-clip:text;background-clip:text;color:transparent;}
   .hero p.lead{font-size:clamp(1rem,1.6vw,1.12rem);color:#d6d3f0;max-width:580px;margin-bottom:2rem;}
   .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-bottom:2rem;}
   .hero-facts{display:flex;flex-wrap:wrap;gap:1.5rem;}
   .fact{display:flex;align-items:center;gap:.6rem;font-size:.88rem;color:#cfcbea;font-weight:600;}
   .fact i{font-style:normal;font-size:1.1rem;}
-
-  /* Tarjeta flotante hero */
-  .hero-card{
-    background:#fff;border-radius:26px;padding:1.9rem 1.7rem;color:#1c1c2e;
-    box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;
-  }
-  .hero-card .ribbon{
-    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
-    background:var(--green);color:#fff;font-size:.7rem;font-weight:900;
-    letter-spacing:.8px;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:999px;
-    white-space:nowrap;box-shadow:0 6px 16px rgba(18,161,80,.4);
-  }
+  .hero-card{background:#fff;border-radius:26px;padding:1.9rem 1.7rem;color:#1c1c2e;box-shadow:0 30px 70px rgba(0,0,0,.35);position:relative;}
+  .hero-card .ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:.4rem 1.1rem;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(18,161,80,.4);}
   .hero-card h3{font-size:1.05rem;color:var(--primary);margin-bottom:.2rem;}
   .hero-card .sub{font-size:.82rem;color:var(--grey);margin-bottom:1.2rem;}
   .price-old{font-size:1rem;color:#a9a7c0;text-decoration:line-through;font-weight:700;}
@@ -148,176 +67,89 @@
   .price-now span{font-size:.95rem;font-weight:700;color:var(--grey);}
   .price-note{font-size:.83rem;color:var(--green);font-weight:800;margin-bottom:1.2rem;}
   .hero-card ul{margin-bottom:1.4rem;}
-  .hero-card li{
-    font-size:.87rem;color:#3a3a55;padding:.3rem 0 .3rem 1.6rem;position:relative;font-weight:500;
-  }
-  .hero-card li::before{
-    content:"✓";position:absolute;left:0;top:.28rem;color:var(--green);font-weight:900;
-  }
+  .hero-card li{font-size:.87rem;color:#3a3a55;padding:.3rem 0 .3rem 1.6rem;position:relative;font-weight:500;}
+  .hero-card li::before{content:"✓";position:absolute;left:0;top:.28rem;color:var(--green);font-weight:900;}
   .hero-card .micro{font-size:.72rem;color:var(--grey);text-align:center;margin-top:.8rem;}
 
-  /* ============ STATS ============ */
+  /* STATS */
   .stats{background:#fff;border-bottom:1px solid var(--line);padding:1.8rem 0;}
   .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;text-align:center;}
   .stat b{display:block;font-size:1.7rem;font-weight:900;color:var(--violet);line-height:1.1;}
   .stat span{font-size:.8rem;color:var(--grey);font-weight:600;}
 
-  /* ============ SECCIONES ============ */
+  /* SECCIONES */
   section{padding:5rem 0;}
   .head{text-align:center;max-width:720px;margin:0 auto 3rem;}
-  .eyebrow{
-    display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:1.6px;
-    text-transform:uppercase;color:var(--violet);background:#efeaff;
-    padding:.4rem 1rem;border-radius:999px;margin-bottom:.9rem;
-  }
+  .eyebrow{display:inline-block;font-size:.74rem;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--violet);background:#efeaff;padding:.4rem 1rem;border-radius:999px;margin-bottom:.9rem;}
   .head h2{font-size:clamp(1.65rem,3.4vw,2.45rem);color:var(--primary);line-height:1.15;letter-spacing:-.5px;margin-bottom:.7rem;}
   .head p{color:var(--grey);font-size:1.02rem;}
 
-  /* ============ CARRUSEL ============ */
-  .carousel{
-    position:relative;border-radius:26px;overflow:hidden;
-    box-shadow:0 25px 60px rgba(26,26,78,.28);background:#0d0b26;
-    user-select:none;
-  }
-  .car-track{
-    display:flex;
-    transition:transform .65s cubic-bezier(.4,0,.2,1);
-    will-change:transform;
-  }
-  .car-slide{
-    min-width:100%;position:relative;aspect-ratio:16/9;overflow:hidden;
-  }
-  .car-slide img{
-    width:100%;height:100%;object-fit:cover;
-    transform:scale(1.02);transition:transform 6s ease-out;
-  }
+  /* CARRUSEL */
+  .carousel{position:relative;border-radius:26px;overflow:hidden;box-shadow:0 25px 60px rgba(26,26,78,.28);background:#0d0b26;user-select:none;}
+  .car-track{display:flex;transition:transform .65s cubic-bezier(.4,0,.2,1);will-change:transform;}
+  .car-slide{min-width:100%;position:relative;aspect-ratio:16/9;overflow:hidden;}
+  .car-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s ease-out;}
   .car-slide.active img{transform:scale(1.08);}
-  .car-cap{
-    position:absolute;inset:auto 0 0 0;
-    padding:4rem 2rem 1.8rem;
-    background:linear-gradient(to top,rgba(8,6,30,.94) 0%,rgba(8,6,30,.55) 45%,transparent 100%);
-    color:#fff;
-  }
-  .car-cap .tag{
-    display:inline-block;background:rgba(255,204,0,.2);border:1px solid rgba(255,204,0,.5);
-    color:var(--gold);font-size:.68rem;font-weight:900;letter-spacing:1.2px;
-    text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:.6rem;
-  }
+  .car-cap{position:absolute;inset:auto 0 0 0;padding:4rem 2rem 1.8rem;background:linear-gradient(to top,rgba(8,6,30,.94) 0%,rgba(8,6,30,.55) 45%,transparent 100%);color:#fff;}
+  .car-cap .tag{display:inline-block;background:rgba(255,204,0,.2);border:1px solid rgba(255,204,0,.5);color:var(--gold);font-size:.68rem;font-weight:900;letter-spacing:1.2px;text-transform:uppercase;padding:.3rem .8rem;border-radius:999px;margin-bottom:.6rem;}
   .car-cap h3{font-size:clamp(1.1rem,2.4vw,1.6rem);line-height:1.2;margin-bottom:.3rem;font-weight:800;}
   .car-cap p{font-size:.88rem;color:#d6d3f0;max-width:640px;}
-
-  .car-btn{
-    position:absolute;top:50%;transform:translateY(-50%);
-    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
-    background:rgba(255,255,255,.92);color:var(--primary);
-    font-size:1.5rem;line-height:1;display:grid;place-items:center;
-    transition:.25s;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5;
-  }
+  .car-btn{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:rgba(255,255,255,.92);color:var(--primary);font-size:1.5rem;line-height:1;display:grid;place-items:center;transition:.25s;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:5;}
   .car-btn:hover{background:#fff;transform:translateY(-50%) scale(1.08);color:var(--violet);}
   .car-btn.prev{left:14px;}
   .car-btn.next{right:14px;}
-
-  .car-dots{
-    position:absolute;bottom:1.1rem;right:1.5rem;
-    display:flex;gap:.45rem;z-index:5;
-  }
-  .car-dot{
-    width:9px;height:9px;border-radius:999px;border:none;cursor:pointer;padding:0;
-    background:rgba(255,255,255,.42);transition:.3s;
-  }
+  .car-dots{position:absolute;bottom:1.1rem;right:1.5rem;display:flex;gap:.45rem;z-index:5;}
+  .car-dot{width:9px;height:9px;border-radius:999px;border:none;cursor:pointer;padding:0;background:rgba(255,255,255,.42);transition:.3s;}
   .car-dot.on{background:var(--gold);width:26px;}
-
-  .car-caption-note{
-    text-align:center;font-size:.78rem;color:var(--grey);margin-top:1rem;
-  }
+  .car-caption-note{text-align:center;font-size:.78rem;color:var(--grey);margin-top:1rem;}
   .car-caption-note b{color:var(--primary);}
 
-  /* ============ EVENTOS ============ */
+  /* EVENTOS */
   .events{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.5rem;}
-  .ev-card{
-    background:#fff;border:1px solid var(--line);border-radius:20px;
-    padding:1.5rem 1.5rem 1.6rem;display:flex;gap:1.1rem;transition:.3s;
-  }
+  .ev-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:1.5rem 1.5rem 1.6rem;display:flex;gap:1.1rem;transition:.3s;}
   .ev-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9d1f8;}
-  .ev-date{
-    flex:0 0 62px;height:70px;border-radius:14px;background:var(--grad);color:#fff;
-    display:grid;place-items:center;text-align:center;line-height:1;
-    box-shadow:0 8px 20px rgba(108,63,197,.3);
-  }
-  .ev-date b{display:block;font-size:1.5rem;font-weight:900;}
-  .ev-date span{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:800;opacity:.9;}
+  .ev-date{flex:0 0 70px;height:74px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;text-align:center;line-height:1;box-shadow:0 8px 20px rgba(108,63,197,.3);}
+  .ev-date b{display:block;font-size:.85rem;font-weight:900;letter-spacing:.5px;}
+  .ev-date span{font-size:.62rem;text-transform:uppercase;letter-spacing:1px;font-weight:800;opacity:.9;margin-top:3px;}
   .ev-body h4{font-size:.98rem;color:var(--primary);margin-bottom:.25rem;line-height:1.3;}
   .ev-body p{font-size:.84rem;color:var(--grey);margin-bottom:.4rem;}
   .ev-body .meta{font-size:.74rem;font-weight:800;color:var(--violet);text-transform:uppercase;letter-spacing:.6px;}
 
-  /* Beneficios */
+  /* BENEFICIOS */
   .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-  .b-card{
-    background:#fff;border-radius:var(--radius);padding:1.9rem 1.6rem;
-    border:1px solid var(--line);transition:.3s;
-  }
+  .b-card{background:#fff;border-radius:var(--radius);padding:1.9rem 1.6rem;border:1px solid var(--line);transition:.3s;}
   .b-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9d1f8;}
-  .b-ico{
-    width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
-    font-size:1.5rem;background:#f0ebff;margin-bottom:1rem;
-  }
+  .b-ico{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;background:#f0ebff;margin-bottom:1rem;}
   .b-card h3{font-size:1.03rem;color:var(--primary);margin-bottom:.4rem;}
   .b-card p{font-size:.88rem;color:var(--grey);}
 
-  /* Instrumentos */
+  /* INSTRUMENTOS */
   .instr{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
-  .i-card{
-    background:#fff;border-radius:18px;padding:1.6rem 1rem;text-align:center;
-    border:1px solid var(--line);transition:.3s;
-  }
+  .i-card{background:#fff;border-radius:18px;padding:1.6rem 1rem;text-align:center;border:1px solid var(--line);transition:.3s;}
   .i-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--violet-soft);}
   .i-card .ico{font-size:2.4rem;margin-bottom:.6rem;}
   .i-card h4{font-size:.95rem;color:var(--primary);}
   .i-card small{font-size:.74rem;color:var(--grey);font-weight:600;}
 
-  /* Horarios */
-  .sched-box{
-    background:var(--grad);border-radius:26px;padding:3rem 2.5rem;color:#fff;
-    display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem;align-items:center;
-  }
+  /* HORARIOS */
+  .sched-box{background:var(--grad);border-radius:26px;padding:3rem 2.5rem;color:#fff;display:grid;grid-template-columns:1fr 1.25fr;gap:2.5rem;align-items:center;}
   .sched-box h3{font-size:1.7rem;margin-bottom:.6rem;line-height:1.2;}
   .sched-box p{color:#d6d3f0;font-size:.94rem;margin-bottom:1.2rem;}
   .days{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap;}
-  .day{
-    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);
-    padding:.5rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:800;
-  }
+  .day{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:.5rem 1.1rem;border-radius:999px;font-size:.84rem;font-weight:800;}
   .slots{display:grid;gap:.8rem;}
-  .slot{
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
-    border-radius:14px;padding:.9rem 1.2rem;display:flex;justify-content:space-between;
-    align-items:center;gap:1rem;
-  }
+  .slot{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:.9rem 1.2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
   .slot b{font-size:1rem;color:#fff;}
   .slot span{font-size:.74rem;color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:.6px;}
 
-  /* ============ PRECIOS ============ */
+  /* PRECIOS */
   .pricing{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:start;}
-  .plan{
-    background:#fff;border-radius:24px;padding:2rem 1.7rem;border:2px solid var(--line);
-    position:relative;transition:.3s;display:flex;flex-direction:column;height:100%;
-  }
+  .plan{background:#fff;border-radius:24px;padding:2rem 1.7rem;border:2px solid var(--line);position:relative;transition:.3s;display:flex;flex-direction:column;height:100%;}
   .plan:hover{transform:translateY(-6px);box-shadow:var(--shadow);}
-  .plan.featured{
-    border-color:var(--violet);box-shadow:0 20px 60px rgba(108,63,197,.22);
-    background:linear-gradient(180deg,#faf8ff 0%,#fff 40%);
-  }
-  .plan .badge{
-    position:absolute;top:-15px;left:50%;transform:translateX(-50%);
-    background:var(--grad);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:1px;
-    text-transform:uppercase;padding:.45rem 1.2rem;border-radius:999px;white-space:nowrap;
-    box-shadow:0 8px 20px rgba(108,63,197,.4);
-  }
-  .plan .save{
-    position:absolute;top:1.2rem;right:1.2rem;background:#e8f8ee;color:var(--green);
-    font-size:.68rem;font-weight:900;padding:.3rem .7rem;border-radius:8px;
-  }
+  .plan.featured{border-color:var(--violet);box-shadow:0 20px 60px rgba(108,63,197,.22);background:linear-gradient(180deg,#faf8ff 0%,#fff 40%);}
+  .plan .badge{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--grad);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;padding:.45rem 1.2rem;border-radius:999px;white-space:nowrap;box-shadow:0 8px 20px rgba(108,63,197,.4);}
+  .plan .save{position:absolute;top:1.2rem;right:1.2rem;background:#e8f8ee;color:var(--green);font-size:.68rem;font-weight:900;padding:.3rem .7rem;border-radius:8px;}
   .plan h3{font-size:1.18rem;color:var(--primary);margin-bottom:.2rem;}
   .plan .desc{font-size:.83rem;color:var(--grey);margin-bottom:1.3rem;min-height:38px;}
   .plan .p-block{border-top:1px dashed var(--line);padding-top:1.2rem;margin-bottom:1.2rem;}
@@ -326,68 +158,45 @@
   .plan .p-main span{font-size:.83rem;font-weight:700;color:var(--grey);}
   .plan .p-eq{font-size:.81rem;color:var(--violet);font-weight:800;margin-top:.35rem;}
   .plan .p-insc{font-size:.81rem;color:var(--grey);margin-top:.35rem;font-weight:600;}
-  .plan .p-total{
-    background:var(--light);border-radius:12px;padding:.7rem .9rem;margin-top:.9rem;
-    font-size:.82rem;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;gap:.5rem;
-  }
+  .plan .p-total{background:var(--light);border-radius:12px;padding:.7rem .9rem;margin-top:.9rem;font-size:.82rem;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;gap:.5rem;}
   .plan ul{flex:1;margin-bottom:1.5rem;}
-  .plan li{
-    font-size:.86rem;color:#3a3a55;padding:.3rem 0 .3rem 1.55rem;position:relative;
-  }
-  .plan li::before{
-    content:"✓";position:absolute;left:0;top:.26rem;color:var(--green);font-weight:900;font-size:.95rem;
-  }
+  .plan li{font-size:.86rem;color:#3a3a55;padding:.3rem 0 .3rem 1.55rem;position:relative;}
+  .plan li::before{content:"✓";position:absolute;left:0;top:.26rem;color:var(--green);font-weight:900;font-size:.95rem;}
   .plan .micro{font-size:.71rem;color:var(--grey);text-align:center;margin-top:.7rem;}
-  .pricing-note{
-    text-align:center;font-size:.85rem;color:var(--grey);margin-top:2rem;
-  }
+  .pricing-note{text-align:center;font-size:.85rem;color:var(--grey);margin-top:2rem;}
   .pricing-note b{color:var(--primary);}
 
-  /* ============ GARANTÍA ============ */
-  .guarantee{
-    background:#fff;border:2px dashed #cfc7f2;border-radius:24px;
-    padding:2.2rem 2rem;display:flex;gap:1.6rem;align-items:center;
-    max-width:900px;margin:0 auto;
-  }
-  .guarantee .g-ico{
-    flex:0 0 74px;height:74px;border-radius:22px;background:#e8f8ee;
-    display:grid;place-items:center;font-size:2.1rem;
-  }
-  .guarantee h3{color:var(--primary);font-size:1.12rem;margin-bottom:.3rem;}
-  .guarantee p{font-size:.9rem;color:var(--grey);}
+  /* MÉTODO SUZUKI + OPORTUNIDAD */
+  .metodo-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:1000px;margin:0 auto;}
+  .metodo-card{background:#fff;border-radius:24px;padding:2rem;border:1px solid var(--line);position:relative;overflow:hidden;transition:.3s;}
+  .metodo-card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#d9d1f8;}
+  .metodo-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:5px;background:var(--grad);}
+  .metodo-card .metodo-icon{width:56px;height:56px;border-radius:16px;background:#f0ebff;display:grid;place-items:center;font-size:1.7rem;margin-bottom:1rem;}
+  .metodo-card h3{font-size:1.18rem;color:var(--primary);margin-bottom:.6rem;}
+  .metodo-card p{font-size:.92rem;color:var(--grey);line-height:1.65;}
+  .metodo-card p + p{margin-top:.65rem;}
+  .metodo-card strong{color:var(--primary);}
 
-  /* ============ TESTIMONIOS ============ */
+  /* TESTIMONIOS */
   .tests{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-  .t-card{
-    background:#fff;border-radius:20px;padding:1.7rem;border:1px solid var(--line);
-  }
+  .t-card{background:#fff;border-radius:20px;padding:1.7rem;border:1px solid var(--line);}
   .stars{color:var(--gold);font-size:.95rem;letter-spacing:2px;margin-bottom:.7rem;}
   .t-card p{font-size:.9rem;color:#3a3a55;margin-bottom:1.1rem;}
   .t-who{display:flex;align-items:center;gap:.7rem;}
-  .avatar{
-    width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;
-    display:grid;place-items:center;font-weight:900;font-size:.92rem;
-  }
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.92rem;}
   .t-who b{display:block;font-size:.86rem;color:var(--primary);}
   .t-who small{font-size:.74rem;color:var(--grey);}
 
-  /* ============ FAQ ============ */
+  /* FAQ */
   .faq{max-width:820px;margin:0 auto;}
-  .f-item{
-    background:#fff;border:1px solid var(--line);border-radius:16px;
-    margin-bottom:.8rem;overflow:hidden;
-  }
-  .f-q{
-    width:100%;background:none;border:none;text-align:left;cursor:pointer;
-    padding:1.15rem 1.4rem;font-size:.96rem;font-weight:800;color:var(--primary);
-    display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;
-  }
+  .f-item{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:.8rem;overflow:hidden;}
+  .f-q{width:100%;background:none;border:none;text-align:left;cursor:pointer;padding:1.15rem 1.4rem;font-size:.96rem;font-weight:800;color:var(--primary);display:flex;justify-content:space-between;gap:1rem;align-items:center;font-family:inherit;}
   .f-q .plus{font-size:1.3rem;color:var(--violet);transition:.3s;line-height:1;}
   .f-item.open .plus{transform:rotate(45deg);}
   .f-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
   .f-a p{padding:0 1.4rem 1.2rem;font-size:.89rem;color:var(--grey);}
 
-  /* ============ FORM ============ */
+  /* FORM */
   .form-sec{background:var(--grad);color:#fff;}
   .form-sec .head h2{color:#fff;}
   .form-sec .head p{color:#cfcbea;}
@@ -396,173 +205,75 @@
   .form-aside h3{font-size:1.45rem;margin-bottom:1rem;line-height:1.25;}
   .form-aside h3 em{font-style:normal;color:var(--gold);}
   .form-aside ul{margin-bottom:1.6rem;}
-  .form-aside li{
-    font-size:.9rem;color:#dcd8f5;padding:.35rem 0 .35rem 1.7rem;position:relative;
-  }
-  .form-aside li::before{
-    content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900;
-  }
-  .countdown{
-    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-    border-radius:16px;padding:1.1rem 1.2rem;
-  }
+  .form-aside li{font-size:.9rem;color:#dcd8f5;padding:.35rem 0 .35rem 1.7rem;position:relative;}
+  .form-aside li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:900;}
+  .countdown{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:1.1rem 1.2rem;}
   .countdown small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:1.2px;color:var(--gold);font-weight:900;margin-bottom:.6rem;}
   .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center;}
   .cd-cell{background:rgba(0,0,0,.18);border-radius:10px;padding:.5rem .2rem;}
   .cd-cell b{display:block;font-size:1.2rem;font-weight:900;line-height:1;}
   .cd-cell span{font-size:.6rem;text-transform:uppercase;letter-spacing:.6px;color:#c9c4e8;}
-
-  form.card{
-    background:#fff;border-radius:26px;padding:2.2rem 2rem;color:#1c1c2e;
-    box-shadow:0 30px 70px rgba(0,0,0,.3);
-  }
+  form.card{background:#fff;border-radius:26px;padding:2.2rem 2rem;color:#1c1c2e;box-shadow:0 30px 70px rgba(0,0,0,.3);}
   form.card h3{font-size:1.12rem;color:var(--primary);margin-bottom:.2rem;}
   form.card .sub{font-size:.82rem;color:var(--grey);margin-bottom:1.5rem;}
   .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
   .fg{display:flex;flex-direction:column;}
   .fg.full{grid-column:1/-1;}
   label{font-size:.79rem;font-weight:800;color:var(--primary);margin-bottom:.35rem;letter-spacing:.2px;}
-  input,select,textarea{
-    padding:.8rem 1rem;border:2px solid var(--line);border-radius:12px;
-    font-size:.91rem;font-family:inherit;background:#fbfaff;transition:.25s;color:#1c1c2e;
-  }
-  input:focus,select:focus,textarea:focus{
-    outline:none;border-color:var(--violet);background:#fff;
-    box-shadow:0 0 0 4px rgba(108,63,197,.12);
-  }
+  input,select,textarea{padding:.8rem 1rem;border:2px solid var(--line);border-radius:12px;font-size:.91rem;font-family:inherit;background:#fbfaff;transition:.25s;color:#1c1c2e;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(108,63,197,.12);}
   textarea{resize:vertical;min-height:74px;}
+  .hint{font-size:.74rem;color:var(--grey);margin-top:.35rem;font-weight:600;}
   .plan-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;}
   .plan-pick input{position:absolute;opacity:0;pointer-events:none;}
-  .plan-pick label{
-    display:block;margin:0;text-align:center;padding:.75rem .5rem;border:2px solid var(--line);
-    border-radius:12px;cursor:pointer;font-size:.76rem;font-weight:800;color:var(--grey);
-    transition:.25s;line-height:1.25;background:#fbfaff;
-  }
+  .plan-pick label{display:block;margin:0;text-align:center;padding:.75rem .5rem;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:.76rem;font-weight:800;color:var(--grey);transition:.25s;line-height:1.25;background:#fbfaff;}
   .plan-pick label b{display:block;font-size:.9rem;color:var(--primary);}
-  .plan-pick input:checked + label{
-    border-color:var(--violet);background:#f1ecff;color:var(--violet);
-    box-shadow:0 6px 18px rgba(108,63,197,.18);
-  }
+  .plan-pick input:checked + label{border-color:var(--violet);background:#f1ecff;color:var(--violet);box-shadow:0 6px 18px rgba(108,63,197,.18);}
   .plan-pick input:checked + label b{color:var(--violet);}
-  .form-submit{
-    grid-column:1/-1;margin-top:.5rem;padding:1rem;border-radius:14px;border:none;
-    background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:#2a1d00;
-    font-size:1rem;font-weight:900;cursor:pointer;transition:.28s;font-family:inherit;
-    box-shadow:0 10px 26px rgba(240,180,0,.4);
-  }
+  .form-submit{grid-column:1/-1;margin-top:.5rem;padding:1rem;border-radius:14px;border:none;background:linear-gradient(180deg,var(--gold),var(--gold-deep));color:#2a1d00;font-size:1rem;font-weight:900;cursor:pointer;transition:.28s;font-family:inherit;box-shadow:0 10px 26px rgba(240,180,0,.4);}
   .form-submit:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(240,180,0,.55);}
-  /* Spinner de carga del botón */
-  .form-submit:disabled{
-    cursor: not-allowed;opacity: .75;transform: none !important;
-    box-shadow: 0 10px 26px rgba(240,180,0,.2) !important;
-    pointer-events: none;
-  }
-  .spinner{
-    display: inline-block;width: 16px;height: 16px;border: 2.5px solid rgba(42,29,0,.25);
-    border-top-color: #2a1d00;border-radius: 50%;animation: spin .7s linear infinite;
-    vertical-align: -3px;margin-right: 8px;
-  }
-  @keyframes spin{ to { transform: rotate(360deg); } }
+  .form-submit:disabled{cursor:not-allowed;opacity:.75;transform:none !important;box-shadow:0 10px 26px rgba(240,180,0,.2) !important;pointer-events:none;}
+  .spinner{display:inline-block;width:16px;height:16px;border:2.5px solid rgba(42,29,0,.25);border-top-color:#2a1d00;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-3px;margin-right:8px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
   .form-legal{grid-column:1/-1;font-size:.71rem;color:var(--grey);text-align:center;line-height:1.45;}
-  .msg{
-    grid-column:1/-1;display:none;padding:1rem;border-radius:12px;font-size:.87rem;
-    font-weight:700;text-align:center;line-height:1.5;
-  }
+  .msg{grid-column:1/-1;display:none;padding:1rem;border-radius:12px;font-size:.87rem;font-weight:700;text-align:center;line-height:1.5;}
   .msg.ok{display:block;background:#e8f8ee;color:#0b7a3c;border:1px solid #b8e8cc;}
-  /* ===== Tarjeta de éxito enriquecida ===== */
-  .msg-success{
-    display:block; border-radius:16px; overflow:hidden; background:#fff;
-    border:2px solid #b8e8cc; text-align:left;
-    box-shadow:0 14px 38px rgba(18,161,80,.15);
-  }
-  .ms-head{
-    display:flex; align-items:center; gap:.9rem;
-    background:linear-gradient(135deg,#12a150 0%,#0b7a3c 100%);
-    color:#fff; padding:1.4rem 1.6rem 1.2rem;
-  }
-  .ms-check{
-    flex:0 0 44px; height:44px; border-radius:50%;
-    background:rgba(255,255,255,.25); display:grid; place-items:center;
-    font-size:1.5rem; font-weight:900;
-  }
-  .ms-head h4{font-size:1.02rem; font-weight:800; line-height:1.3; margin:0;}
-  .ms-head p{font-size:.78rem; opacity:.9; margin-top:.2rem;}
-
-  .ms-alert{
-    background:#fff8e1; border-left:4px solid #f0b400;
-    color:#5a4300; padding:1rem 1.3rem; font-size:.88rem;
-    line-height:1.55; font-weight:500;
-  }
-  .ms-alert b{color:#7a5b00;}
-
-  .ms-body{padding:1.4rem 1.6rem 1.6rem;}
-  .ms-section + .ms-section{
-    margin-top:1.2rem; padding-top:1.2rem; border-top:1px dashed #e0e0f0;
-  }
-  .ms-label{
-    display:flex; align-items:center; gap:.4rem;
-    font-size:.74rem; font-weight:900; letter-spacing:1px;
-    text-transform:uppercase; color:#6c3fc5; margin-bottom:.65rem;
-  }
-  .pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:.5rem;}
-  .pay-item{
-    background:#f5f4ff; border:1px solid #e6e4f5;
-    border-radius:12px; padding:.6rem .8rem; font-size:.82rem;
-  }
-  .pay-item b{
-    display:block; font-size:.68rem; text-transform:uppercase;
-    letter-spacing:.8px; color:#6b6b85; font-weight:900; margin-bottom:2px;
-  }
-  .pay-item span{color:#1a1a4e; font-weight:800; font-size:.92rem;}
-  .ms-titular{margin-top:.65rem; font-size:.78rem; color:#6b6b85;}
-  .ms-titular b{color:#1a1a4e;}
-
-  .ms-cta{
-    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    width:100%; background:linear-gradient(135deg,#1a1a4e 0%,#6c3fc5 100%);
-    color:#fff !important; padding:1rem 1.4rem; border-radius:12px;
-    font-weight:900; font-size:.95rem; text-decoration:none; margin-top:.55rem;
-    box-shadow:0 10px 24px rgba(108,63,197,.35); transition:.3s;
-  }
-  .ms-cta:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(108,63,197,.5);}
-
-  .ms-tip{
-    background:#e8f8ee; border-radius:10px; padding:.75rem .95rem;
-    font-size:.8rem; color:#0b7a3c; margin-top:1rem; line-height:1.45;
-    font-weight:600;
-  }
-
-  @media(max-width:520px){
-    .pay-grid{grid-template-columns:1fr;}
-    .ms-head{padding:1.2rem 1.2rem 1rem;}
-    .ms-body{padding:1.2rem 1.2rem 1.4rem;}
-  }
   .msg a{color:#fff;}
+  .msg-success{display:block;border-radius:16px;overflow:hidden;background:#fff;border:2px solid #b8e8cc;text-align:left;box-shadow:0 14px 38px rgba(18,161,80,.15);}
+  .ms-head{display:flex;align-items:center;gap:.9rem;background:linear-gradient(135deg,#12a150 0%,#0b7a3c 100%);color:#fff;padding:1.4rem 1.6rem 1.2rem;}
+  .ms-check{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.5rem;font-weight:900;}
+  .ms-head h4{font-size:1.02rem;font-weight:800;line-height:1.3;margin:0;}
+  .ms-head p{font-size:.78rem;opacity:.9;margin-top:.2rem;}
+  .ms-alert{background:#fff8e1;border-left:4px solid #f0b400;color:#5a4300;padding:1rem 1.3rem;font-size:.88rem;line-height:1.55;font-weight:500;}
+  .ms-alert b{color:#7a5b00;}
+  .ms-body{padding:1.4rem 1.6rem 1.6rem;}
+  .ms-section + .ms-section{margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed #e0e0f0;}
+  .ms-label{display:flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#6c3fc5;margin-bottom:.65rem;}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;}
+  .pay-item{background:#f5f4ff;border:1px solid #e6e4f5;border-radius:12px;padding:.6rem .8rem;font-size:.82rem;}
+  .pay-item b{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.8px;color:#6b6b85;font-weight:900;margin-bottom:2px;}
+  .pay-item span{color:#1a1a4e;font-weight:800;font-size:.92rem;}
+  .ms-titular{margin-top:.65rem;font-size:.78rem;color:#6b6b85;}
+  .ms-titular b{color:#1a1a4e;}
+  .ms-cta{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;background:linear-gradient(135deg,#1a1a4e 0%,#6c3fc5 100%);color:#fff !important;padding:1rem 1.4rem;border-radius:12px;font-weight:900;font-size:.95rem;text-decoration:none;margin-top:.55rem;box-shadow:0 10px 24px rgba(108,63,197,.35);transition:.3s;}
+  .ms-cta:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(108,63,197,.5);}
+  .ms-tip{background:#e8f8ee;border-radius:10px;padding:.75rem .95rem;font-size:.8rem;color:#0b7a3c;margin-top:1rem;line-height:1.45;font-weight:600;}
 
-  /* ============ FOOTER ============ */
+  /* FOOTER */
   footer{background:var(--ink);color:#a8a4c8;padding:3rem 0 2rem;font-size:.86rem;}
   .f-grid-foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
   footer h4{color:#fff;font-size:.93rem;margin-bottom:.9rem;}
   footer li{padding:.25rem 0;}
   footer a:hover{color:var(--gold);}
-  .foot-bottom{
-    border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;
-    text-align:center;font-size:.77rem;color:#7d789f;
-  }
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.5rem;text-align:center;font-size:.77rem;color:#7d789f;}
   .foot-bottom b{color:var(--gold);}
 
-  /* ============ WHATSAPP FLOAT ============ */
-  .wa-float{
-    position:fixed;right:18px;bottom:18px;z-index:300;
-    width:58px;height:58px;border-radius:50%;background:#25d366;
-    display:grid;place-items:center;font-size:1.7rem;
-    box-shadow:0 10px 30px rgba(37,211,102,.5);
-    transition:.3s;animation:bob 2.6s ease-in-out infinite;
-  }
+  /* WA FLOAT */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:300;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:.3s;animation:bob 2.6s ease-in-out infinite;}
   .wa-float:hover{transform:scale(1.1);}
   @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
 
-  /* ============ RESPONSIVE ============ */
+  /* RESPONSIVE */
   @media(max-width:1024px){
     .hero-grid{grid-template-columns:1fr;gap:2.5rem;}
     .hero-card{max-width:460px;}
@@ -574,14 +285,10 @@
     .benefits{grid-template-columns:repeat(2,1fr);}
     .tests{grid-template-columns:1fr;}
     .events{grid-template-columns:1fr;}
+    .metodo-grid{grid-template-columns:1fr;}
   }
   @media(max-width:760px){
-    .nav-links{
-      position:absolute;top:100%;left:0;width:100%;background:#fff;
-      flex-direction:column;align-items:stretch;gap:.4rem;padding:1rem 5% 1.4rem;
-      border-bottom:1px solid var(--line);display:none;
-      box-shadow:0 20px 40px rgba(26,26,78,.12);
-    }
+    .nav-links{position:absolute;top:100%;left:0;width:100%;background:#fff;flex-direction:column;align-items:stretch;gap:.4rem;padding:1rem 5% 1.4rem;border-bottom:1px solid var(--line);display:none;box-shadow:0 20px 40px rgba(26,26,78,.12);}
     .nav-links.active{display:flex;}
     .nav-links a{padding:.6rem 0;}
     .menu-btn{display:block;}
@@ -591,7 +298,6 @@
     .instr{grid-template-columns:repeat(2,1fr);}
     .f-grid{grid-template-columns:1fr;}
     .f-grid-foot{grid-template-columns:1fr;}
-    .guarantee{flex-direction:column;text-align:center;}
     .plan-pick{grid-template-columns:1fr;}
     .slot{flex-direction:column;align-items:flex-start;gap:.2rem;}
     section{padding:3.5rem 0;}
@@ -604,12 +310,15 @@
     .car-btn.prev{left:8px;}
     .car-btn.next{right:8px;}
     .car-dots{right:1rem;bottom:.9rem;}
+    .pay-grid{grid-template-columns:1fr;}
+    .ms-head{padding:1.2rem 1.2rem 1rem;}
+    .ms-body{padding:1.2rem 1.2rem 1.4rem;}
   }
 </style>
 </head>
 <body>
 
-<!-- BARRA DE URGENCIA -->
+<!-- TOPBAR -->
 <div class="topbar">
   <span class="dot"></span> <b>Vacaciones de verano:</b> enero y febrero · Inscripciones abiertas · <b>Solo 12 vacantes por turno</b>
 </div>
@@ -619,15 +328,11 @@
   <div class="nav-inner">
     <a href="#top" class="logo">
       <span class="mark">🎼</span>
-      <span>
-        Orquesta Juvenil de Cámara Sinfónica
-        <small>de Moquegua · Escuela de cuerdas y piano</small>
-      </span>
+      <span>Orquesta Juvenil de Cámara Sinfónica<small>de Moquegua · Escuela de cuerdas y piano</small></span>
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
     <div class="nav-links" id="navLinks">
       <a href="#orquesta">La orquesta</a>
-      <a href="#eventos">Eventos</a>
       <a href="#beneficios">Beneficios</a>
       <a href="#horarios">Horarios</a>
       <a href="#precios">Precios</a>
@@ -643,9 +348,7 @@
       <span class="pill">🌞 Programa de verano · Enero y Febrero</span>
       <h1>Las vacaciones son el mejor momento para empezar <em>música</em> en serio</h1>
       <p class="lead">
-        Somos la <strong>Orquesta Juvenil de Cámara Sinfónica de Moquegua</strong>. En enero y febrero abrimos
-        nuestras puertas a jóvenes que quieren aprender <strong>violín, viola, violonchelo, contrabajo o piano</strong>:
-        sin experiencia previa, con instrumento disponible en sede y 3 horarios de verano a elección.
+        Somos la <strong>Orquesta Juvenil de Cámara Sinfónica de Moquegua</strong>. En enero y febrero abrimos nuestras puertas a niños, adolescentes y jóvenes de <strong>6 a 22 años</strong> que quieren aprender <strong>violín, viola, violonchelo, contrabajo o piano</strong>: sin experiencia previa, con asesoría para elegir tu instrumento y 3 horarios de verano a elección.
       </p>
       <div class="hero-actions">
         <a href="#inscripcion" class="btn btn-gold">🎵 Reservar mi vacante de verano</a>
@@ -654,7 +357,7 @@
       <div class="hero-facts">
         <div class="fact"><i>🗓️</i> Martes y jueves</div>
         <div class="fact"><i>⏱️</i> 90 minutos por clase</div>
-        <div class="fact"><i>👥</i> Máx. 6 alumnos por grupo</div>
+        <div class="fact"><i>👥</i> Máx. 8 alumnos por grupo</div>
       </div>
     </div>
 
@@ -681,31 +384,27 @@
 <div class="stats">
   <div class="wrap stats-grid">
     <div class="stat"><b>+180</b><span>alumnos formados</span></div>
-    <div class="stat"><b>6</b><span>alumnos máx. por grupo</span></div>
+    <div class="stat"><b>8</b><span>alumnos máx. por grupo</span></div>
     <div class="stat"><b>3</b><span>horarios de verano</span></div>
     <div class="stat"><b>2</b><span>clases por semana</span></div>
   </div>
 </div>
 
-<!-- ================= CARRUSEL: LA ORQUESTA EN ACCIÓN ================= -->
+<!-- ============ LA ORQUESTA ============ -->
 <section id="orquesta">
   <div class="wrap">
     <div class="head">
       <span class="eyebrow">La orquesta en acción</span>
       <h2>Así suena y se vive la Orquesta de Cámara Sinfónica de Moquegua</h2>
-      <p>Ensayos, conciertos y presentaciones en la ciudad. Cuando entras a la orquesta, no solo tomas clases: formas parte de un grupo que sube a un escenario.</p>
+      <p>Ensayos, conciertos y presentaciones en la ciudad. Cuando entras a la orquesta, no solo tomas clases: formas parte de un grupo con presencia en escenarios locales y regionales.</p>
     </div>
 
     <!--
-      ⚠️ REEMPLAZA LAS FOTOS:
-      Cambia cada src="..." por la ruta o URL de tus fotos reales.
-      Recomendado: mismo tamaño (1600x900 aprox.) y formato .webp o .jpg comprimido.
-      También puedes agregar más slides copiando un bloque <div class="car-slide"> ... </div>
+      ⚠️ Reemplaza el src por tu foto real.
+      Si quieres más slides, copia un bloque <div class="car-slide"> ... </div> completo.
     -->
     <div class="carousel" id="carousel" aria-roledescription="carrusel" aria-label="Fotos y eventos de la orquesta">
       <div class="car-track" id="carTrack">
-
-        <!-- ⭐ SLIDE 1 — RECOMENDADO SI USAS 1 SOLA IMAGEN -->
         <div class="car-slide">
           <img src="assets/img/01-485-aniversario.webp" alt="Orquesta Juvenil de Cámara Sinfónica de Moquegua en la Gran Gala Sinfónica por el 485.° aniversario">
           <div class="car-cap">
@@ -714,8 +413,6 @@
             <p>Gran Gala Sinfónica en la Plaza de Armas por el 485.° aniversario de Moquegua: 13 temas que rindieron homenaje a nuestra historia, identidad y juventudes, organizada por la DDC Moquegua del Ministerio de Cultura.</p>
           </div>
         </div>
-
-        <!-- SLIDE 2 -->
         <div class="car-slide">
           <img src="assets/img/02-4to-aniversario.webp" alt="4.° Aniversario de la Orquesta Juvenil de Cámara Sinfónica de Moquegua" loading="lazy">
           <div class="car-cap">
@@ -724,8 +421,6 @@
             <p>Celebramos el 4.° aniversario de la orquesta, un espacio que sigue impulsando el talento, la dedicación y el arte de nuestros jóvenes músicos, con el compromiso de siempre con la cultura de la región.</p>
           </div>
         </div>
-
-        <!-- SLIDE 3 -->
         <div class="car-slide">
           <img src="assets/img/03-dia-madre.webp" alt="Concierto de Gala por el Día de la Madre en el frontis de la DDC Moquegua" loading="lazy">
           <div class="car-cap">
@@ -734,8 +429,6 @@
             <p>Concierto de Gala por el Día de la Madre en el frontis de la DDC Moquegua (Calle Ayacucho n.° 530), impulsado por el Ministerio de Cultura y el Gobierno del Perú.</p>
           </div>
         </div>
-
-        <!-- SLIDE 4 -->
         <div class="car-slide">
           <img src="assets/img/04-3er-aniversario.webp" alt="3.er Aniversario de la Orquesta Juvenil de Cámara Sinfónica de Moquegua" loading="lazy">
           <div class="car-cap">
@@ -744,8 +437,6 @@
             <p>La Asociación Cultural Amazonas de Moquegua “La Perla del Sur” rindió homenaje a la orquesta por su tercer aniversario, destacando el compromiso de sus niños y adolescentes con la música y la cultura.</p>
           </div>
         </div>
-
-        <!-- SLIDE 5 -->
         <div class="car-slide">
           <img src="assets/img/05-navidad.webp" alt="Presentación navideña de la orquesta en la Co Catedral" loading="lazy">
           <div class="car-cap">
@@ -754,8 +445,6 @@
             <p>En vísperas de Navidad, la orquesta deleitó a los asistentes con diversas piezas musicales en la Co Catedral, llevando el espíritu navideño a las familias moqueguanas.</p>
           </div>
         </div>
-
-        <!-- SLIDE 6 -->
         <div class="car-slide">
           <img src="assets/img/06-santa-fortunata.webp" alt="Noche Cultural en homenaje a Santa Fortunata" loading="lazy">
           <div class="car-cap">
@@ -764,8 +453,6 @@
             <p>La orquesta participó en la Noche Cultural en homenaje a nuestra Virgen y Mártir Santa Fortunata, compartiendo música y devoción con la comunidad de Moquegua.</p>
           </div>
         </div>
-
-        <!-- SLIDE 7 -->
         <div class="car-slide">
           <img src="assets/img/07-samegua.webp" alt="Concierto de gala de la orquesta en Samegua" loading="lazy">
           <div class="car-cap">
@@ -774,8 +461,6 @@
             <p>Concierto de gala organizado por la Municipalidad Distrital de Samegua y la DDC Moquegua, dirigido por el Maestro Jorge Blanco Calcina, con más de 30 jóvenes talentos en escena.</p>
           </div>
         </div>
-
-        <!-- SLIDE 8 -->
         <div class="car-slide">
           <img src="assets/img/08-gala-co-catedral.webp" alt="Presentación de gala de la orquesta en la Co Catedral" loading="lazy">
           <div class="car-cap">
@@ -784,42 +469,38 @@
             <p>La Orquesta Juvenil de Cámara Sinfónica Moquegua ofreció una gala nocturna en la Co Catedral, compartiendo su repertorio sinfónico con la comunidad moqueguana.</p>
           </div>
         </div>
-
       </div>
-
       <button class="car-btn prev" id="carPrev" aria-label="Foto anterior">‹</button>
       <button class="car-btn next" id="carNext" aria-label="Foto siguiente">›</button>
       <div class="car-dots" id="carDots"></div>
     </div>
 
-    <p class="car-caption-note">
-      📸 Fotos reales de nuestros ensayos y presentaciones · <b>La orquesta se vive en vivo</b>
-    </p>
+    <p class="car-caption-note">📸 Fotos reales de nuestros ensayos y presentaciones · <b>La orquesta se vive en vivo</b></p>
 
-    <!-- EVENTOS -->
+    <!-- EVENTOS DEL CICLO (solo mes + año) -->
     <div class="events">
       <div class="ev-card">
-        <div class="ev-date"><b>22</b><span>Ene</span></div>
+        <div class="ev-date"><b>ENE</b><span>2026</span></div>
         <div class="ev-body">
-          <h4>Ensayo abierto para familias</h4>
+          <h4>Clase demostrativa abierta</h4>
           <p>Los padres conocen la sede, a los profesores y el método de trabajo.</p>
           <span class="meta">Sede de la orquesta</span>
         </div>
       </div>
       <div class="ev-card">
-        <div class="ev-date"><b>22</b><span>Feb</span></div>
+        <div class="ev-date"><b>FEB</b><span>2026</span></div>
         <div class="ev-body">
-          <h4>Audición interna del ciclo</h4>
-          <p>Cada alumno muestra su avance ante sus compañeros y profesores.</p>
+          <h4>Muestra de avance con familias</h4>
+          <p>Cada alumno muestra su progreso ante sus compañeros, profesores y familias.</p>
           <span class="meta">Auditorio / sede</span>
         </div>
       </div>
       <div class="ev-card">
-        <div class="ev-date"><b>28</b><span>Feb</span></div>
+        <div class="ev-date"><b>FEB</b><span>2026</span></div>
         <div class="ev-body">
-          <h4>Concierto de cierre de verano</h4>
-          <p>Presentación pública de la orquesta con el repertorio trabajado en enero y febrero.</p>
-          <span class="meta">Abierto al público</span>
+          <h4>Evaluación para la Orquesta Sinfónica</h4>
+          <p>Cierre de ciclo con la oportunidad de integrar la Orquesta Sinfónica de Moquegua.</p>
+          <span class="meta">Previa evaluación</span>
         </div>
       </div>
     </div>
@@ -832,23 +513,23 @@
     <div class="head">
       <span class="eyebrow">Por qué elegirnos</span>
       <h2>No es solo aprender un instrumento: es entrar a una orquesta real</h2>
-      <p>Un programa de verano pensado para jóvenes de 6 a 18 años que quieren tocar en grupo desde el primer mes.</p>
+      <p>Un programa de verano pensado para niños, adolescentes y jóvenes de 6 a 22 años que quieren tocar en grupo desde el primer mes.</p>
     </div>
     <div class="benefits">
       <div class="b-card">
         <div class="b-ico">👥</div>
-        <h3>Grupos reducidos de 6</h3>
+        <h3>Grupos reducidos de 8</h3>
         <p>Atención real a cada alumno. El profesor corrige postura, arco y afinación en cada clase.</p>
       </div>
       <div class="b-card">
         <div class="b-ico">🎼</div>
-        <h3>Repertorio orquestal real</h3>
-        <p>Desde la primera semana tocan música en conjunto, no solo ejercicios aislados.</p>
+        <h3>Método Suzuki desde la primera semana</h3>
+        <p>Técnicas del manejo del instrumento y lectura musical desde el primer día de clases.</p>
       </div>
       <div class="b-card">
         <div class="b-ico">🎻</div>
-        <h3>Instrumento en sede</h3>
-        <p>Si aún no tienes instrumento, puedes practicar en nuestras instalaciones sin costo extra.</p>
+        <h3>Asesoría de instrumento</h3>
+        <p>Te orientamos para adquirir el instrumento adecuado. Cada alumno debe contar con uno propio.</p>
       </div>
       <div class="b-card">
         <div class="b-ico">🌞</div>
@@ -857,8 +538,8 @@
       </div>
       <div class="b-card">
         <div class="b-ico">🎤</div>
-        <h3>Audición y concierto</h3>
-        <p>Cierre de ciclo con presentación en vivo para las familias. Motivación real para practicar.</p>
+        <h3>Oportunidad de integrar la Orquesta Sinfónica</h3>
+        <p>Al cierre del ciclo, puedes evaluarte para integrar la Orquesta Sinfónica de Moquegua.</p>
       </div>
       <div class="b-card">
         <div class="b-ico">📈</div>
@@ -924,8 +605,6 @@
     </div>
 
     <div class="plans">
-
-      <!-- PLAN 1 -->
       <div class="plan">
         <h3>Plan Mensual</h3>
         <p class="desc">Empieza sin compromiso bimestral, pagando mes a mes.</p>
@@ -945,7 +624,6 @@
         <p class="micro">Tarifa base · sin descuento</p>
       </div>
 
-      <!-- PLAN 2 DESTACADO -->
       <div class="plan featured">
         <div class="badge">★ Más elegido · Mejor precio</div>
         <div class="save">Ahorras S/ 50</div>
@@ -962,13 +640,12 @@
           <li>Vacante asegurada todo el ciclo</li>
           <li>10% de descuento en la mensualidad</li>
           <li>Material de estudio incluido</li>
-          <li>Prioridad en el concierto de cierre</li>
+          <li>Prioridad en la evaluación para la Orquesta Sinfónica</li>
         </ul>
         <a href="#inscripcion" class="btn btn-violet btn-block" data-plan="bimestral">Reservar mi vacante</a>
         <p class="micro">Recomendado para aprovechar el verano completo</p>
       </div>
 
-      <!-- PLAN 3 -->
       <div class="plan">
         <div class="save">Ahorras S/ 50</div>
         <h3>Pack Dúo</h3>
@@ -989,24 +666,35 @@
         <a href="#inscripcion" class="btn btn-outline btn-block" data-plan="duo">Elegir Pack Dúo</a>
         <p class="micro">Ideal para hermanos o amigos</p>
       </div>
-
     </div>
 
     <p class="pricing-note">
-      💳 Aceptamos <b>Yape, Plin, transferencia y efectivo</b>. Precios en soles peruanos (S/).
+      💳 Aceptamos <b>Yape, transferencia y efectivo</b>. Precios en soles peruanos (S/).
       El Pack Dúo no acumula el descuento del Pack Bimestral.
     </p>
   </div>
 </section>
 
-<!-- GARANTÍA -->
-<section style="padding-top:3rem;padding-bottom:3rem;">
+<!-- MÉTODO SUZUKI + OPORTUNIDAD POST-CIERRE (reemplaza la garantía) -->
+<section style="padding-top:3.5rem;padding-bottom:3.5rem;">
   <div class="wrap">
-    <div class="guarantee">
-      <div class="g-ico">🛡️</div>
-      <div>
-        <h3>Garantía de primera clase</h3>
-        <p>Si después de la primera clase sientes que no es lo que esperabas, te devolvemos el 100% de lo pagado. Sin preguntas, sin trámites. El riesgo es nuestro, no tuyo.</p>
+    <div class="head" style="margin-bottom:2rem;">
+      <span class="eyebrow">Nuestro método</span>
+      <h2>Del método Suzuki al escenario</h2>
+      <p>Un camino claro: aprender con método, tocar con propósito.</p>
+    </div>
+    <div class="metodo-grid">
+      <div class="metodo-card">
+        <div class="metodo-icon">📖</div>
+        <h3>Método Suzuki</h3>
+        <p>Estudiarás el <strong>método Suzuki</strong> para violín, viola, violonchelo, contrabajo y piano/teclado. Desde la primera semana aprenderás las técnicas del manejo del instrumento y la lectura musical.</p>
+        <p>Enseñanza garantizada para que te conviertas en un <strong>buen intérprete del instrumento que elijas</strong>.</p>
+      </div>
+      <div class="metodo-card">
+        <div class="metodo-icon">🎼</div>
+        <h3>Del aula al escenario</h3>
+        <p>Preparación de <strong>2 meses</strong> con una oportunidad real al cierre de ciclo: evaluarte para integrar la <strong>Orquesta Sinfónica de Moquegua</strong>.</p>
+        <p>La motivación es real: estarás en <strong>escenarios locales y regionales</strong>, llevando tu música a la comunidad.</p>
       </div>
     </div>
   </div>
@@ -1023,26 +711,17 @@
       <div class="t-card">
         <div class="stars">★★★★★</div>
         <p>“Mi hija entró sin saber leer música y en dos meses ya tocaba en el ensayo grupal. El grupo es chico, así que el profesor realmente la corrige.”</p>
-        <div class="t-who">
-          <div class="avatar">MR</div>
-          <div><b>María R.</b><small>Mamá de alumna de violín</small></div>
-        </div>
+        <div class="t-who"><div class="avatar">MR</div><div><b>María R.</b><small>Mamá de alumna de violín</small></div></div>
       </div>
       <div class="t-card">
         <div class="stars">★★★★★</div>
         <p>“Aprovechamos las vacaciones con el Pack Bimestral y nos ahorramos S/ 50. Lo mejor: la vacante quedó asegurada y mi hijo no perdió el hilo entre enero y febrero.”</p>
-        <div class="t-who">
-          <div class="avatar">JC</div>
-          <div><b>Jorge C.</b><small>Papá de alumno de cello</small></div>
-        </div>
+        <div class="t-who"><div class="avatar">JC</div><div><b>Jorge C.</b><small>Papá de alumno de cello</small></div></div>
       </div>
       <div class="t-card">
         <div class="stars">★★★★★</div>
         <p>“Inscribimos a los dos hermanos con el Pack Dúo y solo pagamos una inscripción. El turno de la tarde les dejó las mañanas libres para descansar.”</p>
-        <div class="t-who">
-          <div class="avatar">LP</div>
-          <div><b>Lucía P.</b><small>Mamá de dos alumnos de piano</small></div>
-        </div>
+        <div class="t-who"><div class="avatar">LP</div><div><b>Lucía P.</b><small>Mamá de dos alumnos de piano</small></div></div>
       </div>
     </div>
   </div>
@@ -1058,15 +737,19 @@
     <div class="faq">
       <div class="f-item">
         <button class="f-q">¿Mi hijo necesita experiencia previa? <span class="plus">+</span></button>
-        <div class="f-a"><p>No. Todos los instrumentos tienen nivel inicial desde cero. En la primera clase se hace una evaluación breve para ubicarlo en el grupo correcto según su edad y su nivel.</p></div>
+        <div class="f-a"><p>No. Formamos desde cero: desde la primera semana aprenderán las técnicas del manejo del instrumento a través de la lectura musical, con enseñanza garantizada para que sea un buen intérprete del instrumento que elija.</p></div>
       </div>
       <div class="f-item">
         <button class="f-q">¿Qué edad deben tener los alumnos? <span class="plus">+</span></button>
-        <div class="f-a"><p>Recibimos alumnos desde los 6 hasta los 18 años. Para contrabajo y violonchelo recomendamos desde los 9 años por el tamaño del instrumento; el profesor te orientará en la evaluación.</p></div>
+        <div class="f-a"><p>Recibimos alumnos desde los 6 hasta los 22 años: niños, adolescentes y jóvenes. Para contrabajo y violonchelo recomendamos desde los 9 años por el tamaño del instrumento; el profesor te orientará en la evaluación.</p></div>
       </div>
       <div class="f-item">
         <button class="f-q">¿Necesito comprar un instrumento? <span class="plus">+</span></button>
-        <div class="f-a"><p>No es obligatorio para empezar. La sede cuenta con instrumentos disponibles para practicar durante la clase. Si deseas comprar uno, te asesoramos para que no gastes de más.</p></div>
+        <div class="f-a"><p>Sí, cada alumno debe contar con un instrumento propio para poder estudiar las lecciones del método del instrumento. Si necesitas orientación para adquirirlo, te asesoramos.</p></div>
+      </div>
+      <div class="f-item">
+        <button class="f-q">¿Qué pasa al final del ciclo? <span class="plus">+</span></button>
+        <div class="f-a"><p>Después de 2 meses de preparación, tienes la oportunidad de integrar la Orquesta Sinfónica de Moquegua previa evaluación. La motivación es real: estarás en escenarios locales y regionales, llevando tu música a la comunidad.</p></div>
       </div>
       <div class="f-item">
         <button class="f-q">¿Las clases chocan con las vacaciones familiares? <span class="plus">+</span></button>
@@ -1078,7 +761,7 @@
       </div>
       <div class="f-item">
         <button class="f-q">¿Cómo se paga y qué medios aceptan? <span class="plus">+</span></button>
-        <div class="f-a"><p>Aceptamos Yape, Plin, transferencia bancaria y efectivo en sede. La inscripción de S/ 50 se paga al momento de confirmar la vacante y la mensualidad se paga al inicio de cada mes.</p></div>
+        <div class="f-a"><p>Aceptamos Yape, transferencia bancaria y efectivo en sede. La inscripción de S/ 50 se paga al momento de confirmar la vacante y la mensualidad se paga al inicio de cada mes.</p></div>
       </div>
       <div class="f-item">
         <button class="f-q">¿El Pack Dúo y el descuento bimestral se pueden combinar? <span class="plus">+</span></button>
@@ -1103,12 +786,11 @@
 
     <div class="form-layout">
       <aside class="form-aside">
-        <h3>Los cupos se cierran cuando se llena el grupo: <em>máximo 6 alumnos por turno</em></h3>
+        <h3>Los cupos se cierran cuando se llena el grupo: <em>máximo 8 alumnos por turno</em></h3>
         <ul>
           <li>Confirmación en menos de 24 horas</li>
           <li>Evaluación inicial sin costo</li>
-          <li>Instrumento disponible en sede</li>
-          <li>Garantía de devolución en la primera clase</li>
+          <li>Asesoría para elegir tu instrumento</li>
           <li>Sin contratos ni permanencia obligatoria</li>
         </ul>
         <div class="countdown">
@@ -1132,10 +814,8 @@
             <div class="plan-pick">
               <input type="radio" name="plan" id="p1" value="Plan Mensual" required>
               <label for="p1"><b>Mensual</b>S/ 250/mes</label>
-
               <input type="radio" name="plan" id="p2" value="Pack Bimestral" checked>
               <label for="p2"><b>Bimestral</b>S/ 225/mes</label>
-
               <input type="radio" name="plan" id="p3" value="Pack Dúo">
               <label for="p3"><b>Dúo</b>S/ 250 c/u</label>
             </div>
@@ -1148,7 +828,7 @@
 
           <div class="fg">
             <label for="edad">Edad del alumno *</label>
-            <input type="number" id="edad" name="edad" min="6" max="18" placeholder="Ej. 12" required>
+            <input type="number" id="edad" name="edad" min="6" max="22" placeholder="Ej. 12" required>
           </div>
 
           <div class="fg">
@@ -1171,6 +851,7 @@
               <option>Contrabajo</option>
               <option>Teclado / Piano</option>
             </select>
+            <span class="hint">Cada alumno debe contar con su propio instrumento.</span>
           </div>
 
           <div class="fg">
@@ -1195,7 +876,7 @@
 
           <div class="fg full">
             <label for="comentario">Comentario adicional (opcional)</label>
-            <textarea id="comentario" name="comentario" placeholder="Cuéntanos si es hermano de otro alumno, si necesita instrumento prestado, si viaja en alguna fecha, etc."></textarea>
+            <textarea id="comentario" name="comentario" placeholder="Cuéntanos si es hermano de otro alumno, si viaja en alguna fecha, o cualquier detalle que debamos saber."></textarea>
           </div>
 
           <button type="submit" class="form-submit">🎵 Reservar mi vacante de verano</button>
@@ -1219,14 +900,11 @@
       <div>
         <div class="logo" style="color:#fff;margin-bottom:.9rem">
           <span class="mark">🎼</span>
-          <span style="color:#fff">
-            Orquesta Juvenil de Cámara Sinfónica
-            <small style="color:#8b86ad">de Moquegua · Escuela de cuerdas y piano</small>
-          </span>
+          <span style="color:#fff">Orquesta Juvenil de Cámara Sinfónica<small style="color:#8b86ad">de Moquegua · Escuela de cuerdas y piano</small></span>
         </div>
         <p style="font-size:.85rem;line-height:1.7">
-          Formamos jóvenes músicos en violín, viola, violonchelo, contrabajo y piano,
-          con repertorio de cámara y orquestal desde el primer mes de clases.
+          Formamos niños, adolescentes y jóvenes en violín, viola, violonchelo, contrabajo y piano,
+          con el método Suzuki y repertorio de cámara y orquestal desde el primer mes de clases.
         </p>
       </div>
       <div>
@@ -1242,7 +920,6 @@
         <h4>Enlaces</h4>
         <ul>
           <li><a href="#orquesta">La orquesta</a></li>
-          <li><a href="#eventos">Eventos</a></li>
           <li><a href="#beneficios">Beneficios</a></li>
           <li><a href="#horarios">Días y horarios</a></li>
           <li><a href="#precios">Planes y precios</a></li>
@@ -1256,26 +933,21 @@
   </div>
 </footer>
 
-<!-- WHATSAPP FLOTANTE -->
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
 
 <script>
-/* ====== CONFIGURACIÓN RÁPIDA (edita solo esto) ====== */
+/* ====== CONFIGURACIÓN ====== */
 const CONFIG = {
   whatsapp: "51919679175",   // ← tu número con código de país, sin + ni espacios
   googleScriptUrl: "https://script.google.com/macros/s/AKfycbwquAeLWHcF4CHYULgerCDA8xWKXhHr-53vYgywW3hd0p0tPQJhST_M4b7C2HDYzvlAwA/exec",
   nombreOrquesta: "Orquesta Juvenil de Cámara Sinfónica de Moquegua",
-
   // 💳 DATOS DE PAGO — edita solo estos valores
   pago: {
     yape:    "999 999 999",
-    plin:    "999 999 999",
     bcp:     "123-4567890-0-12",
     titular: "Jorge Blanco Calcina",
     dni:     "XXXXXXXX"
   },
-
-  // Cierre de inscripciones: 24 de febrero del año en curso (si ya pasó, usa el siguiente)
   fechaCierre: (() => {
     const hoy = new Date();
     let y = hoy.getFullYear();
@@ -1290,12 +962,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ====== MENÚ MÓVIL ====== */
 const navLinks = document.getElementById('navLinks');
-document.getElementById('menuBtn').addEventListener('click', () => {
-  navLinks.classList.toggle('active');
-});
-navLinks.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => navLinks.classList.remove('active'));
-});
+document.getElementById('menuBtn').addEventListener('click', () => navLinks.classList.toggle('active'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('active')));
 
 /* ====== COUNTDOWN ====== */
 function tick() {
@@ -1309,8 +977,7 @@ function tick() {
   document.getElementById('cdM').textContent = String(m).padStart(2,'0');
   document.getElementById('cdS').textContent = String(s).padStart(2,'0');
 }
-tick();
-setInterval(tick, 1000);
+tick(); setInterval(tick, 1000);
 
 /* ================= CARRUSEL ================= */
 (function carrusel(){
@@ -1347,15 +1014,9 @@ setInterval(tick, 1000);
     slides.forEach((s, i) => s.classList.toggle('active', i === index));
     dots.forEach((d, i) => d.classList.toggle('on', i === index));
   }
-
-  function goTo(i){
-    index = (i + total) % total;
-    render();
-  }
-
+  function goTo(i){ index = (i + total) % total; render(); }
   function next(){ goTo(index + 1); }
   function prev(){ goTo(index - 1); }
-
   function startAuto(){ autoplay = setInterval(next, DELAY); }
   function stopAuto(){ clearInterval(autoplay); }
   function resetAuto(){ stopAuto(); startAuto(); }
@@ -1407,7 +1068,7 @@ document.querySelectorAll('.f-item').forEach(item => {
   });
 });
 
-/* ====== SELECCIÓN DE PLAN DESDE LAS TARJETAS ====== */
+/* ====== SELECCIÓN DE PLAN ====== */
 document.querySelectorAll('[data-plan]').forEach(btn => {
   btn.addEventListener('click', () => {
     const plan = btn.dataset.plan;
@@ -1470,12 +1131,9 @@ form.addEventListener('submit', async e => {
 
   const texto = encodeURIComponent(
     `¡Hola! Quiero reservar una vacante de verano en la ${CONFIG.nombreOrquesta}.\n\n` +
-    `• Plan: ${datos.plan}\n` +
-    `• Alumno: ${datos.nombre} (${datos.edad} años)\n` +
-    `• Apoderado: ${datos.apoderado}\n` +
-    `• WhatsApp: ${datos.telefono}\n` +
-    `• Instrumento: ${datos.instrumento}\n` +
-    `• Horario: ${datos.horario}\n` +
+    `• Plan: ${datos.plan}\n• Alumno: ${datos.nombre} (${datos.edad} años)\n` +
+    `• Apoderado: ${datos.apoderado}\n• WhatsApp: ${datos.telefono}\n` +
+    `• Instrumento: ${datos.instrumento}\n• Horario: ${datos.horario}\n` +
     `• Experiencia: ${datos.experiencia}\n` +
     (datos.comentario ? `• Comentario: ${datos.comentario}\n` : '')
   );
@@ -1483,16 +1141,10 @@ form.addEventListener('submit', async e => {
 
   // --- ENVÍO A GOOGLE SHEETS ---
   const formData = new FormData();
-  for (const key in datos) {
-    formData.append(key, datos[key]);
-  }
+  for (const key in datos) formData.append(key, datos[key]);
 
   try {
-    const response = await fetch(CONFIG.googleScriptUrl, {
-      method: 'POST',
-      body: formData
-    });
-
+    const response = await fetch(CONFIG.googleScriptUrl, { method: 'POST', body: formData });
     const result = await response.json();
     console.log(result);
 
@@ -1504,10 +1156,8 @@ form.addEventListener('submit', async e => {
       const textoPago = encodeURIComponent(
         `¡Hola! Acabo de registrarme en la ${CONFIG.nombreOrquesta}.\n\n` +
         `• Alumno: ${datos.nombre} (${datos.edad} años)\n` +
-        `• Apoderado: ${datos.apoderado}\n` +
-        `• Plan: ${datos.plan}\n` +
-        `• Instrumento: ${datos.instrumento}\n` +
-        `• Horario: ${datos.horario}\n\n` +
+        `• Apoderado: ${datos.apoderado}\n• Plan: ${datos.plan}\n` +
+        `• Instrumento: ${datos.instrumento}\n• Horario: ${datos.horario}\n\n` +
         `Quiero confirmar mi vacante y coordinar el pago de la inscripción (S/ 50).`
       );
       const waPago = `https://wa.me/${CONFIG.whatsapp}?text=${textoPago}`;
@@ -1538,24 +1188,20 @@ form.addEventListener('submit', async e => {
             <p>${datos.nombre} · ${datos.instrumento} · ${datos.horario}</p>
           </div>
         </div>
-
         <div class="ms-alert">
           ⏰ <b>Tu vacante aún NO está confirmada.</b><br>
           Sepárala pagando la <b>inscripción de S/ 50</b> antes de que se agote el cupo de tu turno.
         </div>
-
         <div class="ms-body">
           <div class="ms-section">
             <div class="ms-label">💳 Métodos de pago</div>
             <div class="pay-grid">
               <div class="pay-item"><b>Yape</b><span>${P.yape}</span></div>
-              <div class="pay-item"><b>Plin</b><span>${P.plin}</span></div>
               <div class="pay-item"><b>BCP</b><span>${P.bcp}</span></div>
               <div class="pay-item"><b>Efectivo</b><span>En sede</span></div>
             </div>
             <p class="ms-titular">Titular: <b>${P.titular}</b> · DNI <b>${P.dni}</b></p>
           </div>
-
           <div class="ms-section">
             <div class="ms-label">📸 Confirma tu pago</div>
             <p style="font-size:.86rem;color:#3a3a55;margin-bottom:.7rem;line-height:1.5">
@@ -1564,18 +1210,14 @@ form.addEventListener('submit', async e => {
             <a href="${waPago}" target="_blank" rel="noopener" class="ms-cta">
               💬 Confirmar mi vacante por WhatsApp
             </a>
-
             <p style="font-size:.78rem;color:#6b6b85;text-align:center;margin-top:.9rem;line-height:1.5">
               ¿Aún tienes dudas? <a href="${waDudas}" target="_blank" rel="noopener"
                 style="color:#6c3fc5;font-weight:800;text-decoration:underline;">
                 Escríbenos primero
-              </a>
-              y te respondemos sin compromiso.
+              </a> y te respondemos sin compromiso.
             </p>
           </div>
-
           ${tipExtra}
-
           <p style="font-size:.72rem;color:#6b6b85;text-align:center;margin-top:1rem;line-height:1.5;">
             🏛️ Programa impulsado por la <b>Dirección Desconcentrada de Cultura de Moquegua</b> · Ministerio de Cultura del Perú
           </p>
@@ -1587,6 +1229,7 @@ form.addEventListener('submit', async e => {
       form.reset();
       const planBimestral = document.getElementById('p2');
       if (planBimestral) planBimestral.checked = true;
+
     } else {
       // ⚠️ El script devolvió error
       console.error('Error al guardar en Google Sheets:', result.message);
