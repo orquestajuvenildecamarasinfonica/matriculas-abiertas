@@ -469,6 +469,74 @@
     font-weight:700;text-align:center;line-height:1.5;
   }
   .msg.ok{display:block;background:#e8f8ee;color:#0b7a3c;border:1px solid #b8e8cc;}
+  /* ===== Tarjeta de éxito enriquecida ===== */
+  .msg-success{
+    display:block; border-radius:16px; overflow:hidden; background:#fff;
+    border:2px solid #b8e8cc; text-align:left;
+    box-shadow:0 14px 38px rgba(18,161,80,.15);
+  }
+  .ms-head{
+    display:flex; align-items:center; gap:.9rem;
+    background:linear-gradient(135deg,#12a150 0%,#0b7a3c 100%);
+    color:#fff; padding:1.4rem 1.6rem 1.2rem;
+  }
+  .ms-check{
+    flex:0 0 44px; height:44px; border-radius:50%;
+    background:rgba(255,255,255,.25); display:grid; place-items:center;
+    font-size:1.5rem; font-weight:900;
+  }
+  .ms-head h4{font-size:1.02rem; font-weight:800; line-height:1.3; margin:0;}
+  .ms-head p{font-size:.78rem; opacity:.9; margin-top:.2rem;}
+
+  .ms-alert{
+    background:#fff8e1; border-left:4px solid #f0b400;
+    color:#5a4300; padding:1rem 1.3rem; font-size:.88rem;
+    line-height:1.55; font-weight:500;
+  }
+  .ms-alert b{color:#7a5b00;}
+
+  .ms-body{padding:1.4rem 1.6rem 1.6rem;}
+  .ms-section + .ms-section{
+    margin-top:1.2rem; padding-top:1.2rem; border-top:1px dashed #e0e0f0;
+  }
+  .ms-label{
+    display:flex; align-items:center; gap:.4rem;
+    font-size:.74rem; font-weight:900; letter-spacing:1px;
+    text-transform:uppercase; color:#6c3fc5; margin-bottom:.65rem;
+  }
+  .pay-grid{display:grid; grid-template-columns:1fr 1fr; gap:.5rem;}
+  .pay-item{
+    background:#f5f4ff; border:1px solid #e6e4f5;
+    border-radius:12px; padding:.6rem .8rem; font-size:.82rem;
+  }
+  .pay-item b{
+    display:block; font-size:.68rem; text-transform:uppercase;
+    letter-spacing:.8px; color:#6b6b85; font-weight:900; margin-bottom:2px;
+  }
+  .pay-item span{color:#1a1a4e; font-weight:800; font-size:.92rem;}
+  .ms-titular{margin-top:.65rem; font-size:.78rem; color:#6b6b85;}
+  .ms-titular b{color:#1a1a4e;}
+
+  .ms-cta{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+    width:100%; background:linear-gradient(135deg,#1a1a4e 0%,#6c3fc5 100%);
+    color:#fff !important; padding:1rem 1.4rem; border-radius:12px;
+    font-weight:900; font-size:.95rem; text-decoration:none; margin-top:.55rem;
+    box-shadow:0 10px 24px rgba(108,63,197,.35); transition:.3s;
+  }
+  .ms-cta:hover{transform:translateY(-2px); box-shadow:0 14px 32px rgba(108,63,197,.5);}
+
+  .ms-tip{
+    background:#e8f8ee; border-radius:10px; padding:.75rem .95rem;
+    font-size:.8rem; color:#0b7a3c; margin-top:1rem; line-height:1.45;
+    font-weight:600;
+  }
+
+  @media(max-width:520px){
+    .pay-grid{grid-template-columns:1fr;}
+    .ms-head{padding:1.2rem 1.2rem 1rem;}
+    .ms-body{padding:1.2rem 1.2rem 1.4rem;}
+  }
   .msg a{color:#fff;}
 
   /* ============ FOOTER ============ */
@@ -1195,9 +1263,18 @@
 /* ====== CONFIGURACIÓN RÁPIDA (edita solo esto) ====== */
 const CONFIG = {
   whatsapp: "51919679175",   // ← tu número con código de país, sin + ni espacios
-  nombreOrquesta: "Orquesta Juvenil de Cámara Sinfónica de Moquegua",
-  // ¡Reemplaza esta URL con la que copiaste en el Paso 3!
   googleScriptUrl: "https://script.google.com/macros/s/AKfycbwquAeLWHcF4CHYULgerCDA8xWKXhHr-53vYgywW3hd0p0tPQJhST_M4b7C2HDYzvlAwA/exec",
+  nombreOrquesta: "Orquesta Juvenil de Cámara Sinfónica de Moquegua",
+
+  // 💳 DATOS DE PAGO — edita solo estos valores
+  pago: {
+    yape:    "999 999 999",
+    plin:    "999 999 999",
+    bcp:     "123-4567890-0-12",
+    titular: "Jorge Blanco Calcina",
+    dni:     "XXXXXXXX"
+  },
+
   // Cierre de inscripciones: 24 de febrero del año en curso (si ya pasó, usa el siguiente)
   fechaCierre: (() => {
     const hoy = new Date();
@@ -1420,24 +1497,96 @@ form.addEventListener('submit', async e => {
     console.log(result);
 
     if (result.status === 'success') {
-      // ✅ ÉXITO
-      msgBox.className = 'msg ok';
-      msgBox.style.background = '#e8f8ee';
-      msgBox.style.color = '#0b7a3c';
-      msgBox.style.borderColor = '#b8e8cc';
-      msgBox.innerHTML = `✅ ¡Listo, ${datos.nombre.split(' ')[0]}! Registramos tu interés en el <b>${datos.plan}</b>.<br>
-        Para asegurar la vacante ahora mismo, envía tu solicitud por WhatsApp:<br><br>
-        <a href="${waLink}" target="_blank" rel="noopener" class="btn btn-violet" style="display:inline-flex;color:#fff;padding:.7rem 1.4rem;border-radius:999px;">
-          💬 Confirmar por WhatsApp
-        </a>`;
+      const primerNombre = datos.nombre.split(' ')[0];
+      const P = CONFIG.pago;
+
+      // Mensaje 1 — Confirmar / coordinar pago (principal)
+      const textoPago = encodeURIComponent(
+        `¡Hola! Acabo de registrarme en la ${CONFIG.nombreOrquesta}.\n\n` +
+        `• Alumno: ${datos.nombre} (${datos.edad} años)\n` +
+        `• Apoderado: ${datos.apoderado}\n` +
+        `• Plan: ${datos.plan}\n` +
+        `• Instrumento: ${datos.instrumento}\n` +
+        `• Horario: ${datos.horario}\n\n` +
+        `Quiero confirmar mi vacante y coordinar el pago de la inscripción (S/ 50).`
+      );
+      const waPago = `https://wa.me/${CONFIG.whatsapp}?text=${textoPago}`;
+
+      // Mensaje 2 — Tengo dudas (secundario, para indecisos)
+      const textoDudas = encodeURIComponent(
+        `Hola, estoy interesado(a) en las clases de la ${CONFIG.nombreOrquesta} ` +
+        `para ${datos.nombre} (${datos.edad} años) en ${datos.instrumento}. ` +
+        `Tengo algunas consultas antes de inscribir. ¿Me pueden ayudar?`
+      );
+      const waDudas = `https://wa.me/${CONFIG.whatsapp}?text=${textoDudas}`;
+
+      // Tip dinámico según plan
+      let tipExtra = '';
+      if (datos.plan === 'Pack Bimestral') {
+        tipExtra = `<p class="ms-tip">🎵 <b>¿Prefieres pagar todo el ciclo?</b> También puedes abonar los <b>S/ 500 completos</b> y asegurar los 2 meses de clases de una vez.</p>`;
+      } else if (datos.plan === 'Pack Dúo') {
+        tipExtra = `<p class="ms-tip">👫 <b>Pack Dúo:</b> el pago de <b>S/ 50</b> cubre la inscripción de <b>ambos alumnos</b> con un solo comprobante.</p>`;
+      }
+
+      msgBox.style.cssText = '';
+      msgBox.className = 'msg msg-success';
+      msgBox.innerHTML = `
+        <div class="ms-head">
+          <span class="ms-check">✓</span>
+          <div>
+            <h4>¡Listo, ${primerNombre}! Registramos tu interés en el ${datos.plan}.</h4>
+            <p>${datos.nombre} · ${datos.instrumento} · ${datos.horario}</p>
+          </div>
+        </div>
+
+        <div class="ms-alert">
+          ⏰ <b>Tu vacante aún NO está confirmada.</b><br>
+          Sepárala pagando la <b>inscripción de S/ 50</b> antes de que se agote el cupo de tu turno.
+        </div>
+
+        <div class="ms-body">
+          <div class="ms-section">
+            <div class="ms-label">💳 Métodos de pago</div>
+            <div class="pay-grid">
+              <div class="pay-item"><b>Yape</b><span>${P.yape}</span></div>
+              <div class="pay-item"><b>Plin</b><span>${P.plin}</span></div>
+              <div class="pay-item"><b>BCP</b><span>${P.bcp}</span></div>
+              <div class="pay-item"><b>Efectivo</b><span>En sede</span></div>
+            </div>
+            <p class="ms-titular">Titular: <b>${P.titular}</b> · DNI <b>${P.dni}</b></p>
+          </div>
+
+          <div class="ms-section">
+            <div class="ms-label">📸 Confirma tu pago</div>
+            <p style="font-size:.86rem;color:#3a3a55;margin-bottom:.7rem;line-height:1.5">
+              Envía la <b>captura de tu pago</b> por WhatsApp y te confirmamos la vacante al instante.
+            </p>
+            <a href="${waPago}" target="_blank" rel="noopener" class="ms-cta">
+              💬 Confirmar mi vacante por WhatsApp
+            </a>
+
+            <p style="font-size:.78rem;color:#6b6b85;text-align:center;margin-top:.9rem;line-height:1.5">
+              ¿Aún tienes dudas? <a href="${waDudas}" target="_blank" rel="noopener"
+                style="color:#6c3fc5;font-weight:800;text-decoration:underline;">
+                Escríbenos primero
+              </a>
+              y te respondemos sin compromiso.
+            </p>
+          </div>
+
+          ${tipExtra}
+
+          <p style="font-size:.72rem;color:#6b6b85;text-align:center;margin-top:1rem;line-height:1.5;">
+            🏛️ Programa impulsado por la <b>Dirección Desconcentrada de Cultura de Moquegua</b> · Ministerio de Cultura del Perú
+          </p>
+        </div>
+      `;
       msgBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-      // 🧹 Limpiar formulario tras éxito
+      // Limpiar formulario tras éxito
       form.reset();
-      // Vuelve a marcar el Pack Bimestral como predeterminado
       const planBimestral = document.getElementById('p2');
       if (planBimestral) planBimestral.checked = true;
-
     } else {
       // ⚠️ El script devolvió error
       console.error('Error al guardar en Google Sheets:', result.message);
