@@ -327,9 +327,6 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
 fbq('init', '2131976730820298');
 fbq('track', 'PageView');
-fbq('track', 'CompleteRegistration'); // para Registro completado
-fbq('track', 'Lead'); // para Cliente potencial
-fbq('track', 'Contact'); // para Contactar
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=2131976730820298&ev=PageView&noscript=1"
@@ -1169,6 +1166,9 @@ form.addEventListener('submit', async e => {
     console.log(result);
 
     if (result.status === 'success') {
+      if (typeof fbq === 'function') {
+        fbq('track', 'CompleteRegistration');
+      }
       const primerNombre = datos.nombre.split(' ')[0];
       const P = CONFIG.pago;
 
@@ -1227,11 +1227,11 @@ form.addEventListener('submit', async e => {
             <p style="font-size:.86rem;color:#3a3a55;margin-bottom:.7rem;line-height:1.5">
               Envía la <b>captura de tu pago</b> por WhatsApp y te confirmamos la vacante al instante.
             </p>
-            <a href="${waPago}" target="_blank" rel="noopener" class="ms-cta">
+            <a href="${waPago}" target="_blank" rel="noopener" onclick="if(typeof fbq === 'function') fbq('track', 'Lead');" class="ms-cta">
               💬 Confirmar mi vacante por WhatsApp
             </a>
             <p style="font-size:.78rem;color:#6b6b85;text-align:center;margin-top:.9rem;line-height:1.5">
-              ¿Aún tienes dudas? <a href="${waDudas}" target="_blank" rel="noopener"
+              ¿Aún tienes dudas? <a href="${waDudas}" target="_blank" rel="noopener" onclick="if(typeof fbq === 'function') fbq('track', 'Contact');"
                 style="color:#6c3fc5;font-weight:800;text-decoration:underline;">
                 Escríbenos primero
               </a> y te respondemos sin compromiso.
